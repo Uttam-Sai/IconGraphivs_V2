@@ -89,7 +89,7 @@ const Services = () => {
               <h3 className={styles.title}>{service.title}</h3>
               <p className={styles.description}>{service.description}</p>
               <div className={styles.imageContainer}>
-                <img src={service.image} alt={service.title} className={styles.serviceImage} />
+                <img src={service.image} alt={service.title} className={styles.serviceImage} loading="lazy" />
               </div>
             </motion.div>
           ))}

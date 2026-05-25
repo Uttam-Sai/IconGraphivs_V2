@@ -63,7 +63,7 @@ const PrintingPress = () => {
             transition={{ duration: 0.8 }}
           >
             {/* The generated image will be placed here. Adjust path if necessary. */}
-            <img src="/offset_printing_machine.png" alt="Advanced DAIYA Multicolor Press" className={styles.image} />
+            <img src="/offset_printing_machine.png" alt="Advanced DAIYA Multicolor Press" className={styles.image} loading="lazy" />
             <div className={styles.imageOverlay}>
               <span className={styles.tag}>DAIYA</span>
             </div>
