@@ -3,19 +3,36 @@ import { motion } from 'framer-motion';
 import styles from './Hero.module.css';
 
 const Hero = () => {
+  React.useEffect(() => {
+    const handleMouseMove = (e) => {
+      const words = document.querySelectorAll(`.${styles.word3d}`);
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      words.forEach(w => {
+        w.style.transform = `rotateX(${-y}deg) rotateY(${x}deg) translateZ(15px)`;
+      });
+    };
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
   return (
     <section className={styles.heroSection}>
       <div className={`container ${styles.heroContainer}`}>
         <div className={styles.heroContent}>
           <motion.h1 
-            className="heading-xl"
+            className={styles.heroTitle}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            We Print Your <br/>
-            <span className="text-gradient">Vision</span> into <br/>
-            <span style={{ color: 'var(--color-magenta)' }}>Reality</span>
+            <div className={styles.heroLine1}>We Print Your</div>
+            <div className={styles.heroLine2}>
+              <span className={`${styles.word3d} ${styles.gradientVision}`} data-text="Vision">Vision</span> into
+            </div>
+            <div className={styles.heroLine3}>
+              <span className={`${styles.word3d} ${styles.pinkReality}`} data-text="Reality">Reality</span>
+            </div>
           </motion.h1>
           
           <motion.p 

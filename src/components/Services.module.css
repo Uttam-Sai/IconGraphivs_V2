@@ -22,31 +22,7 @@
 }
 
 /* Make the last few items center if they don't fill the row */
-.card:nth-last-child(2):nth-child(4),
-.card:last-child:nth-child(5) {
-  @media (min-width: 1024px) {
-    grid-column: span 1;
-  }
-}
 
-@media (min-width: 1024px) {
-  .grid {
-    /* For 5 items, we can use flex or grid manipulation, but grid is fine */
-    justify-content: center;
-  }
-  .card:nth-child(4) {
-    grid-column: 1 / span 2;
-    justify-self: end;
-    width: 100%;
-    max-width: 380px;
-  }
-  .card:nth-child(5) {
-    grid-column: 2 / span 2;
-    justify-self: start;
-    width: 100%;
-    max-width: 380px;
-  }
-}
 
 .card {
   background: var(--bg-primary);
@@ -59,6 +35,12 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
 }
 
 .card:hover {
@@ -112,4 +94,34 @@
 
 .card:hover .serviceImage {
   transform: scale(1.05);
+}
+
+.bulletsList {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-self: flex-start;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 1.25rem;
+}
+
+.bulletItem {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.bulletDot {
+  color: var(--color-cyan);
+  font-weight: 900;
+  font-size: 1.2rem;
+  line-height: 1;
 }

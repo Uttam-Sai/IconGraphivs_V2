@@ -7,6 +7,7 @@ import Strengths from './components/Strengths';
 import VisionMission from './components/VisionMission';
 import PrintingPress from './components/PrintingPress';
 import Contact from './components/Contact';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <PrintingPress />
       </main>
       <Contact />
+      <ScrollToTop />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileText, BookOpen, Package, Briefcase, Gift } from 'lucide-react';
+import { FileText, BookOpen, Package, Briefcase, Gift, Layers } from 'lucide-react';
 import styles from './Services.module.css';
 
 const servicesData = [
@@ -33,6 +33,12 @@ const servicesData = [
     title: "Special Printing",
     description: "Calendars, Invitation Cards, Gift",
     image: "/service_special.png"
+  },
+  {
+    icon: <Layers size={32} color="var(--color-cyan)" />,
+    title: "Brochures & Folders",
+    description: "Tri-Fold Leaflets, Presentation Folders",
+    image: "/service_brochures.png"
   }
 ];
 
@@ -88,6 +94,17 @@ const Services = () => {
               </div>
               <h3 className={styles.title}>{service.title}</h3>
               <p className={styles.description}>{service.description}</p>
+              
+              {service.bullets && (
+                <ul className={styles.bulletsList}>
+                  {service.bullets.map((bullet, idx) => (
+                    <li key={idx} className={styles.bulletItem}>
+                      <span className={styles.bulletDot}>•</span> {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <div className={styles.imageContainer}>
                 <img src={service.image} alt={service.title} className={styles.serviceImage} loading="lazy" />
               </div>

@@ -42,6 +42,12 @@
   border-radius: 24px;
 }
 
+@media (max-width: 480px) {
+  .listCard {
+    padding: 1.5rem;
+  }
+}
+
 .list {
   display: flex;
   flex-direction: column;

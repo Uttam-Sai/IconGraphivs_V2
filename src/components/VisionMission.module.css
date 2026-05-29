@@ -25,6 +25,12 @@
   height: 100%;
 }
 
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+}
+
 .iconHeader {
   display: flex;
   align-items: center;

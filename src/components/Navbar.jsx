@@ -54,7 +54,19 @@ const Navbar = () => {
                </defs>
             </motion.svg>
           </motion.div>
-          <span className={styles.logoText}>ICON GRAPHICS</span>
+          <span className={styles.logoText}>
+            ICON{' '}
+            <span style={{ fontWeight: 'inherit', letterSpacing: 'inherit', display: 'inline-flex', gap: '0.02em' }}>
+              <span style={{ color: '#9b51e0' }}>G</span>
+              <span style={{ color: '#4f46e5' }}>R</span>
+              <span style={{ color: '#0ea5e9' }}>A</span>
+              <span style={{ color: '#10b981' }}>P</span>
+              <span style={{ color: '#f59e0b' }}>H</span>
+              <span style={{ color: '#f97316' }}>I</span>
+              <span style={{ color: '#ef4444' }}>C</span>
+              <span style={{ color: '#d946ef' }}>S</span>
+            </span>
+          </span>
         </a>
 
         {/* Desktop Nav */}

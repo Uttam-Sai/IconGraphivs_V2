@@ -40,6 +40,24 @@ const itemVariants = {
 };
 
 const PrintingPress = () => {
+  React.useEffect(() => {
+    const container = document.querySelector(`.${styles.imageContainer}`);
+    if (!container) return;
+    
+    const handleMouseMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      const words = container.querySelectorAll(`.${styles.word3d}`);
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 30;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 30;
+      words.forEach(w => {
+        w.style.transform = `rotateX(${-y}deg) rotateY(${x}deg) translateZ(15px)`;
+      });
+    };
+    
+    container.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => container.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
   return (
     <section id="press" className="section" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div className="container">
@@ -64,6 +82,13 @@ const PrintingPress = () => {
           >
             {/* The generated image will be placed here. Adjust path if necessary. */}
             <img src="/offset_printing_machine.png" alt="Advanced DAIYA Multicolor Press" className={styles.image} loading="lazy" />
+            
+            <div className={styles.wordOverlay}>
+              <span className={`${styles.word3d} ${styles.word3dDesign}`} data-text="Design.">Design.</span>
+              <span className={`${styles.word3d} ${styles.word3dPrint}`} data-text="Print.">Print.</span>
+              <span className={`${styles.word3d} ${styles.word3dPackage}`} data-text="Package.">Package.</span>
+            </div>
+
             <div className={styles.imageOverlay}>
               <span className={styles.tag}>DAIYA</span>
             </div>

@@ -19,6 +19,12 @@
   background-color: #e5e5ea;
 }
 
+@media (max-width: 480px) {
+  .imageContainer {
+    height: 260px;
+  }
+}
+
 @media (min-width: 768px) {
   .imageContainer {
     height: 500px;
@@ -44,6 +50,7 @@
   letter-spacing: 0.05em;
   color: var(--text-primary);
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 3;
 }
 
 .featuresGrid {
@@ -101,4 +108,62 @@
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.03);
   margin-top: 2rem;
+}
+
+.wordOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1.5rem;
+  z-index: 2;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+@media (max-width: 480px) {
+  .wordOverlay {
+    gap: 0.5rem;
+    flex-direction: column;
+    padding: 1rem;
+  }
+}
+
+.word3d {
+  font-family: var(--font-heading), 'Cinzel', 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-block;
+  width: fit-content;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+
+@media (max-width: 480px) {
+  .word3d {
+    font-size: 1.85rem;
+  }
+}
+
+.word3dDesign {
+  color: var(--color-cyan);
+  text-shadow: 1px 1px 0px #007792, 2px 2px 0px #007792, 3px 3px 0px #007792, 4px 4px 6px rgba(0,0,0,0.5);
+}
+
+.word3dPrint {
+  color: var(--color-magenta);
+  text-shadow: 1px 1px 0px #a41060, 2px 2px 0px #a41060, 3px 3px 0px #a41060, 4px 4px 6px rgba(0,0,0,0.5);
+}
+
+.word3dPackage {
+  color: var(--color-yellow);
+  text-shadow: 1px 1px 0px #b89000, 2px 2px 0px #b89000, 3px 3px 0px #b89000, 4px 4px 6px rgba(0,0,0,0.5);
 }

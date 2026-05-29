@@ -114,3 +114,181 @@
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+  margin-bottom: 3.5rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .linksGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .linksGrid {
+    grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+    gap: 4.5rem;
+  }
+}
+
+.identityCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.linksDesc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.socials {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.socialLink {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-cyan);
+  border-color: rgba(0, 194, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 194, 255, 0.15);
+}
+
+.socialLink:nth-child(2):hover {
+  color: var(--color-magenta);
+  border-color: rgba(229, 0, 127, 0.4);
+  box-shadow: 0 4px 10px rgba(229, 0, 127, 0.15);
+}
+
+.socialLink:nth-child(3):hover {
+  color: var(--color-yellow);
+  border-color: rgba(255, 183, 0, 0.4);
+  box-shadow: 0 4px 10px rgba(255, 183, 0, 0.15);
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.columnTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.linksList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footerLink {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: var(--color-cyan);
+  transform: translateX(4px);
+}
+
+.newsletterCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.newsletterText {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.newsForm {
+  display: flex;
+  position: relative;
+  max-width: 320px;
+}
+
+.newsInput {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 30px;
+  padding: 0.65rem 3.5rem 0.65rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.newsInput:focus {
+  border-color: rgba(0, 194, 255, 0.5);
+}
+
+.newsBtn {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-magenta));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.newsBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 194, 255, 0.25);
+}
+
+.contactLink {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.contactLink:hover {
+  color: var(--color-cyan);
+}
