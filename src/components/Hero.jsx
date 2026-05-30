@@ -63,7 +63,7 @@ const Hero = () => {
         >
           <div className={styles.heroImageWrapper}>
             <img 
-              src="/hero_printing.png" 
+              src="/hero_printing.webp" 
               alt="Offset Printing Machine" 
               className={styles.heroImage} 
             />

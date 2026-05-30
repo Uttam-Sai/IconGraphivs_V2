@@ -8,37 +8,37 @@ const servicesData = [
     icon: <FileText size={32} color="var(--color-cyan)" />,
     title: "Commercial Printing",
     description: "Brochures, Flyers, Posters",
-    image: "/service_commercial.png"
+    image: "/service_commercial.webp"
   },
   {
     icon: <BookOpen size={32} color="var(--color-blue)" />,
     title: "Book & Publication",
     description: "Text Books, Notebooks, Magazines",
-    image: "/service_books.png"
+    image: "/service_books.webp"
   },
   {
     icon: <Package size={32} color="var(--color-magenta)" />,
     title: "Packaging Printing",
     description: "Medical Boxes, Mono Cartons",
-    image: "/service_packaging.png"
+    image: "/service_packaging.webp"
   },
   {
     icon: <Briefcase size={32} color="var(--color-orange)" />,
     title: "Corporate Printing",
     description: "Letterheads, Bill Books",
-    image: "/service_corporate.png"
+    image: "/service_corporate.webp"
   },
   {
     icon: <Gift size={32} color="var(--color-yellow)" />,
     title: "Special Printing",
     description: "Calendars, Invitation Cards, Gift",
-    image: "/service_special.png"
+    image: "/service_special.webp"
   },
   {
     icon: <Layers size={32} color="var(--color-cyan)" />,
     title: "Brochures & Folders",
     description: "Tri-Fold Leaflets, Presentation Folders",
-    image: "/service_brochures.png"
+    image: "/service_brochures.webp"
   }
 ];
 

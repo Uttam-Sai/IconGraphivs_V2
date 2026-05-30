@@ -81,7 +81,7 @@ const PrintingPress = () => {
             transition={{ duration: 0.8 }}
           >
             {/* The generated image will be placed here. Adjust path if necessary. */}
-            <img src="/offset_printing_machine.png" alt="Advanced DAIYA Multicolor Press" className={styles.image} loading="lazy" />
+            <img src="/offset_printing_machine.webp" alt="Advanced DAIYA Multicolor Press" className={styles.image} loading="lazy" />
             
             <div className={styles.wordOverlay}>
               <span className={`${styles.word3d} ${styles.word3dDesign}`} data-text="Design.">Design.</span>
