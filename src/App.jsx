@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import PostPress from './components/PostPress';
 import Strengths from './components/Strengths';
 import VisionMission from './components/VisionMission';
 import PrintingPress from './components/PrintingPress';
@@ -17,6 +18,7 @@ function App() {
         <Hero />
         <About />
         <Services />
+        <PostPress />
         <Strengths />
         <VisionMission />
         <PrintingPress />

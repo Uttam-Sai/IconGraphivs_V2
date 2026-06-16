@@ -6,6 +6,7 @@ import styles from './Navbar.module.css';
 const navLinks = [
   { name: 'About', href: '#about' },
   { name: 'Services', href: '#services' },
+  { name: 'Post-Press', href: '#finishing' },
   { name: 'Why Us', href: '#strengths' },
   { name: 'Press', href: '#press' },
   { name: 'Contact', href: '#contact' },

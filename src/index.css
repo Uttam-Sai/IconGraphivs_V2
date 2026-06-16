@@ -60,7 +60,7 @@
   /* Spacing */
   --nav-height:   72px;
   --max-width:    1280px;
-  --section-pad:  clamp(5rem, 10vw, 9rem);
+  --section-pad:  clamp(3.5rem, 6vw, 5.5rem);
 
   /* Borders */
   --border-glass: 1px solid rgba(255, 255, 255, 0.08);
@@ -521,7 +521,7 @@ button {
    ============================================================ */
 @media (max-width: 768px) {
   :root {
-    --section-pad: clamp(3.5rem, 8vw, 5rem);
+    --section-pad: clamp(2.5rem, 5vw, 3.5rem);
   }
 
   .display-xl { font-size: clamp(2.5rem, 10vw, 4rem); }

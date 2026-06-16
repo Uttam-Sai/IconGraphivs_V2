@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FileText, BookOpen, Package, Briefcase, Gift, Layers } from 'lucide-react';
+import { useRef } from 'react';
 import styles from './Services.module.css';
 
 const services = [

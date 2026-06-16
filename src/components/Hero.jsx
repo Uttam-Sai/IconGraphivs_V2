@@ -13,26 +13,6 @@ const InkBlobs = () => (
   </div>
 );
 
-// CMYK ink-drop particle system
-const InkParticles = () => (
-  <div className={styles.particles} aria-hidden="true">
-    {Array.from({ length: 20 }).map((_, i) => (
-      <div
-        key={i}
-        className={styles.particle}
-        style={{
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-          animationDelay: `${Math.random() * 6}s`,
-          animationDuration: `${4 + Math.random() * 6}s`,
-          '--color': ['var(--c-cyan)','var(--c-magenta)','var(--c-yellow)','var(--c-blue)','var(--c-violet)'][i % 5],
-          width: `${3 + Math.random() * 5}px`,
-          height: `${3 + Math.random() * 5}px`,
-        }}
-      />
-    ))}
-  </div>
-);
 
 // Floating stat badges
 const statBadges = [
@@ -71,10 +51,8 @@ const Hero = () => {
 
   return (
     <section className={styles.hero} aria-label="Hero section">
-      {/* Background layers */}
       <div className={styles.bgGrid} aria-hidden="true" />
       <InkBlobs />
-      <InkParticles />
 
       <div className={`container ${styles.container}`}>
         {/* Left: Content */}
@@ -162,39 +140,6 @@ const Hero = () => {
               loading="eager"
               fetchPriority="high"
             />
-
-            {/* Animated printing papers */}
-            <div className={styles.paperSlot} aria-hidden="true">
-              {[...Array(5)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className={styles.paper}
-                  initial={{ y: -80, x: -60, scale: 0.15, rotateZ: 18, rotateX: 80, opacity: 0 }}
-                  animate={{
-                    y: [-80, 120, 400 - i * 3, 400 - i * 3],
-                    x: [-60, 180, 460 - i * 3, 460 - i * 3],
-                    scale: [0.15, 0.75, 1.2, 1.2],
-                    rotateZ: [18, 18, 18, 18],
-                    rotateX: [80, 42, 8, 8],
-                    opacity: [0, 1, 1, 0],
-                  }}
-                  transition={{
-                    duration: 4.5,
-                    times: [0, 0.38, 0.78, 1],
-                    repeat: Infinity,
-                    delay: i * 0.6,
-                    ease: 'easeOut',
-                  }}
-                  style={{
-                    background: `linear-gradient(135deg, ${
-                      i % 3 === 0 ? 'var(--c-cyan), var(--c-blue)' :
-                      i % 3 === 1 ? 'var(--c-magenta), var(--c-violet)' :
-                      'var(--c-yellow), var(--c-orange)'
-                    })`,
-                  }}
-                />
-              ))}
-            </div>
 
             {/* Floating overlay label */}
             <div className={styles.overlayBadge} aria-hidden="true">
