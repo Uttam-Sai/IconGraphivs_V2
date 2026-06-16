@@ -1,46 +1,70 @@
-.scrollTopBtn {
+/* ScrollToTop.module.css */
+
+.btn {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 48px;
-  height: 48px;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  background: rgba(5, 5, 10, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #1d1d1f;
   cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px) scale(0.9);
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  z-index: 999;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255,255,255,0.05);
+  transition: background var(--t-fast), border-color var(--t-fast);
 }
 
-.scrollTopBtn:hover {
-  background: #ffffff;
-  color: #00c2ff;
-  border-color: #00c2ff;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 194, 255, 0.15);
+.btn:hover {
+  background: rgba(0, 212, 255, 0.15);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+              0 0 24px rgba(0, 212, 255, 0.2);
 }
 
-.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
+/* SVG Progress Ring */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+.ringProgress {
+  stroke: url(#scrollGrad);
+  stroke-linecap: round;
+  /* Define gradient via defs in SVG — fallback to cyan */
+  stroke: var(--c-cyan);
+}
+
+/* Arrow Icon */
+.arrow {
+  position: relative;
+  z-index: 1;
+  color: var(--text-primary);
+  transition: transform var(--t-base) var(--ease-spring);
+}
+
+.btn:hover .arrow {
+  transform: translateY(-2px);
 }
 
 @media (max-width: 480px) {
-  .scrollTopBtn {
-    bottom: 20px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
+  .btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 46px;
+    height: 46px;
   }
 }

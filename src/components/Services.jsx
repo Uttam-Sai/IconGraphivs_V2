@@ -1,119 +1,169 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FileText, BookOpen, Package, Briefcase, Gift, Layers } from 'lucide-react';
 import styles from './Services.module.css';
 
-const servicesData = [
+const services = [
   {
-    icon: <FileText size={32} color="var(--color-cyan)" />,
-    title: "Commercial Printing",
-    description: "Brochures, Flyers, Posters",
-    image: "/service_commercial.webp"
+    icon: FileText,
+    title: 'Commercial Printing',
+    description: 'Brochures, Flyers, Posters',
+    detail: 'High-impact marketing materials printed with vivid CMYK precision. Perfect for campaigns, promotions, and events.',
+    image: '/service_commercial.webp',
+    color: 'var(--c-cyan)',
+    grad: 'linear-gradient(135deg, var(--c-cyan), var(--c-blue))',
   },
   {
-    icon: <BookOpen size={32} color="var(--color-blue)" />,
-    title: "Book & Publication",
-    description: "Text Books, Notebooks, Magazines",
-    image: "/service_books.webp"
+    icon: BookOpen,
+    title: 'Book & Publication',
+    description: 'Text Books, Notebooks, Magazines',
+    detail: 'From educational textbooks to premium coffee-table books — we handle binding, layout, and bulk print runs.',
+    image: '/service_books.webp',
+    color: 'var(--c-blue)',
+    grad: 'linear-gradient(135deg, var(--c-blue), var(--c-violet))',
   },
   {
-    icon: <Package size={32} color="var(--color-magenta)" />,
-    title: "Packaging Printing",
-    description: "Medical Boxes, Mono Cartons",
-    image: "/service_packaging.webp"
+    icon: Package,
+    title: 'Packaging Printing',
+    description: 'Medical Boxes, Mono Cartons',
+    detail: 'Precision packaging for pharmaceuticals, cosmetics, and retail brands. Crisp cuts, premium finishes.',
+    image: '/service_packaging.webp',
+    color: 'var(--c-magenta)',
+    grad: 'linear-gradient(135deg, var(--c-magenta), var(--c-orange))',
   },
   {
-    icon: <Briefcase size={32} color="var(--color-orange)" />,
-    title: "Corporate Printing",
-    description: "Letterheads, Bill Books",
-    image: "/service_corporate.webp"
+    icon: Briefcase,
+    title: 'Corporate Printing',
+    description: 'Letterheads, Bill Books',
+    detail: 'Professional stationery and corporate collateral that strengthen your brand identity.',
+    image: '/service_corporate.webp',
+    color: 'var(--c-orange)',
+    grad: 'linear-gradient(135deg, var(--c-orange), var(--c-yellow))',
   },
   {
-    icon: <Gift size={32} color="var(--color-yellow)" />,
-    title: "Special Printing",
-    description: "Calendars, Invitation Cards, Gift",
-    image: "/service_special.webp"
+    icon: Gift,
+    title: 'Special Printing',
+    description: 'Calendars, Invitation Cards, Gifts',
+    detail: 'Unique occasions deserve unique print. Calendars, wedding invitations, and custom gift packaging.',
+    image: '/service_special.webp',
+    color: 'var(--c-yellow)',
+    grad: 'linear-gradient(135deg, var(--c-yellow), var(--c-cyan))',
   },
   {
-    icon: <Layers size={32} color="var(--color-cyan)" />,
-    title: "Brochures & Folders",
-    description: "Tri-Fold Leaflets, Presentation Folders",
-    image: "/service_brochures.webp"
-  }
+    icon: Layers,
+    title: 'Brochures & Folders',
+    description: 'Tri-Fold Leaflets, Presentation Folders',
+    detail: 'Professional brochures and presentation folders that make lasting first impressions.',
+    image: '/service_brochures.webp',
+    color: 'var(--c-violet)',
+    grad: 'linear-gradient(135deg, var(--c-violet), var(--c-magenta))',
+  },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+// Magnetic tilt card
+const ServiceCard = ({ service, index }) => {
+  const cardRef = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 30 });
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
-  }
-};
+  const handleMouseMove = (e) => {
+    const rect = cardRef.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
 
-const Services = () => {
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  const Icon = service.icon;
+
   return (
-    <section id="services" className="section">
-      <div className="container">
-        <motion.div 
-          className={styles.header}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="heading-lg">Our <span className="text-gradient">Services</span></h2>
-          <p className="text-lead" style={{ marginTop: '1rem' }}>Comprehensive printing solutions for every need.</p>
-        </motion.div>
+    <motion.article
+      ref={cardRef}
+      className={styles.card}
+      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ scale: 1.02 }}
+      aria-label={service.title}
+    >
+      {/* Gradient top border */}
+      <div className={styles.cardTopBorder} style={{ background: service.grad }} />
 
-        <motion.div 
-          className={styles.grid}
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {servicesData.map((service, index) => (
-            <motion.div 
-              key={index} 
-              className={styles.card}
-              variants={itemVariants}
-            >
-              <div className={styles.iconWrapper}>
-                {service.icon}
-              </div>
-              <h3 className={styles.title}>{service.title}</h3>
-              <p className={styles.description}>{service.description}</p>
-              
-              {service.bullets && (
-                <ul className={styles.bulletsList}>
-                  {service.bullets.map((bullet, idx) => (
-                    <li key={idx} className={styles.bulletItem}>
-                      <span className={styles.bulletDot}>•</span> {bullet}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className={styles.imageContainer}>
-                <img src={service.image} alt={service.title} className={styles.serviceImage} loading="lazy" />
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+      {/* Image */}
+      <div className={styles.cardImage}>
+        <img
+          src={service.image}
+          alt={service.title}
+          loading="lazy"
+          className={styles.img}
+        />
+        <div className={styles.cardImageOverlay} style={{ background: `${service.color}22` }} />
       </div>
-    </section>
+
+      {/* Content */}
+      <div className={styles.cardContent} style={{ transform: 'translateZ(20px)' }}>
+        <div className={styles.iconWrapper} style={{ background: `${service.color}18`, border: `1px solid ${service.color}33` }}>
+          <Icon size={24} color={service.color} />
+        </div>
+
+        <div>
+          <h3 className={styles.cardTitle}>{service.title}</h3>
+          <p className={styles.cardDesc}>{service.description}</p>
+        </div>
+
+        <p className={styles.cardDetail}>{service.detail}</p>
+
+        <div className={styles.cardFooter}>
+          <span className={styles.cardLink} style={{ color: service.color }}>
+            Learn more →
+          </span>
+          <div className={styles.cardDot} style={{ background: service.color }} />
+        </div>
+      </div>
+
+      {/* Glow effect */}
+      <div className={styles.cardGlow} style={{ background: service.color }} />
+    </motion.article>
   );
 };
+
+const Services = () => (
+  <section id="services" className={`section ${styles.section}`} aria-labelledby="services-heading">
+    <div className={styles.bgPattern} aria-hidden="true" />
+
+    <div className="container">
+      <motion.div
+        className={styles.header}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <p className="section-label">What We Offer</p>
+        <h2 id="services-heading" className={`display-md ${styles.heading}`}>
+          Our <span className="text-gradient">Services</span>
+        </h2>
+        <p className="text-lead" style={{ maxWidth: 540 }}>
+          Comprehensive offset printing solutions — from commercial to specialty — delivered with unmatched precision.
+        </p>
+      </motion.div>
+
+      <div className={styles.grid}>
+        {services.map((service, i) => (
+          <ServiceCard key={service.title} service={service} index={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Services;

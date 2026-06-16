@@ -1,68 +1,198 @@
-.strengthsSection {
-  background-color: var(--bg-primary);
+/* Strengths.module.css */
+
+.section {
+  background: var(--bg-surface);
   position: relative;
   overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
-.strengthsSection::before {
-  content: '';
+.bgOrb {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 800px;
-  height: 800px;
+  width: 700px;
+  height: 700px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 85, 255, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
-  z-index: 0;
+  background: radial-gradient(circle, rgba(64, 96, 255, 0.07) 0%, transparent 70%);
+  bottom: -200px;
+  right: -200px;
   pointer-events: none;
 }
 
+/* ── Marquee ── */
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.875rem 0;
+  border-top: var(--border-glass);
+  border-bottom: var(--border-glass);
+  background: rgba(255,255,255,0.02);
+}
+
+.marqueeBottom {
+  margin-top: 0;
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.marqueeReverse {
+  animation-direction: reverse;
+  animation-duration: 25s;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--t-fast);
+}
+
+.marqueeItemAlt {
+  color: var(--text-muted);
+}
+
+.marqueeDot {
+  font-size: 0.5rem;
+  color: var(--c-cyan);
+}
+
+/* ── Main Grid (inside section padding) ── */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 4rem;
   align-items: center;
-  position: relative;
-  z-index: 1;
+  padding: var(--section-pad) 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .grid {
     grid-template-columns: 1fr 1fr;
+    gap: 5rem;
   }
 }
 
-.content {
-  max-width: 500px;
+/* Text Side */
+.textSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.listCard {
-  padding: 3rem;
-  border-radius: 24px;
+.heading {
+  color: var(--text-primary);
 }
 
-@media (max-width: 480px) {
-  .listCard {
-    padding: 1.5rem;
-  }
+.cta {
+  align-self: flex-start;
+}
+
+/* Strengths Side */
+.strengthsSide {}
+
+.strengthsCard {
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cardHeading {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: var(--border-glass);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.625rem;
 }
 
 .listItem {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: 1.1rem;
+  gap: 0.875rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-md);
+  transition: background var(--t-fast) var(--ease-smooth),
+              transform var(--t-fast) var(--ease-smooth);
+  cursor: default;
+}
+
+.listItem:hover {
+  background: rgba(255,255,255,0.04);
+  transform: translateX(4px);
+}
+
+.listIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--t-base) var(--ease-spring);
+}
+
+.listItem:hover .listIcon {
+  transform: scale(1.1);
+}
+
+.listText {
+  flex: 1;
+  font-size: 0.9rem;
   font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--t-fast);
+}
+
+.listItem:hover .listText {
   color: var(--text-primary);
 }
 
-.checkIcon {
+.listCheck {
   flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity var(--t-fast);
+}
+
+.listItem:hover .listCheck {
+  opacity: 1;
+}
+
+/* Decorative */
+.cardDecor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--grad-cmyk);
+  background-size: 200% auto;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% center; }
+  50%  { background-position: 100% center; }
+  100% { background-position: 0% center; }
 }
