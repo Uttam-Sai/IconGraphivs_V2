@@ -10,7 +10,7 @@ const processes = [
     description:
       'A thin protective film bonded to printed sheets using heat and pressure. Available in Gloss, Matte, and Soft-Touch finishes — enhancing durability, colour depth, and giving packaging a premium tactile feel.',
     tags: ['Gloss Lamination', 'Matte Lamination', 'Soft-Touch', 'Thermal Bond'],
-    image: '/finishing_lamination.png',
+    image: '/finishing_lamination.webp',
     imageAlt: 'Lamination film rollers in print factory',
   },
   {
@@ -20,7 +20,7 @@ const processes = [
     description:
       'A precision die-cut base where four interlocking flaps snap together without glue — providing superior strength under load. Ideal for pharmaceutical, retail, and FMCG packaging.',
     tags: ['Auto-Lock Base', 'Crash Lock', 'Die-Cut Precision', 'Load Bearing'],
-    image: '/finishing_lockbottom.png',
+    image: '/finishing_lockbottom.webp',
     imageAlt: 'Lock bottom auto-lock carton box assembly',
   },
   {
@@ -30,7 +30,7 @@ const processes = [
     description:
       'Controlled application of adhesive to fold and bond printed carton blanks into finished boxes. High-speed gluing lines ensure uniform bond strength, clean edges, and consistent accuracy on every run.',
     tags: ['Hot Melt Gluing', 'Cold Glue', 'Straight-Line', 'Crash-Lock'],
-    image: '/finishing_pasting.png',
+    image: '/finishing_pasting.webp',
     imageAlt: 'Hot melt glue pasting machine for cartons',
   },
   {
@@ -40,7 +40,7 @@ const processes = [
     description:
       'Full-service carton and box manufacturing — from mono cartons and folding boxes to rigid set-up boxes. We handle structural design, material selection, print, and finishing in a single integrated workflow.',
     tags: ['Mono Cartons', 'Rigid Boxes', 'Folding Cartons', 'Medical Packaging'],
-    image: '/finishing_packaging.png',
+    image: '/finishing_packaging.webp',
     imageAlt: 'Premium pharmaceutical and retail packaging boxes',
   },
   {
@@ -50,7 +50,7 @@ const processes = [
     description:
       'High-force flatbed and rotary die-cutting stamps sheets into precise box blanks, shaped mailers, and window cut-outs. Simultaneously applies crease lines for clean, uniform folding.',
     tags: ['Flatbed Die-Cut', 'Rotary Punching', 'Creasing Rules', 'Window Patching'],
-    image: '/finishing_punching.png',
+    image: '/finishing_punching.webp',
     imageAlt: 'Flatbed die-cutting machine punching cardboard sheets',
   },
 ];
